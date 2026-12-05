@@ -10,60 +10,70 @@ illustrates, narrates, and publishes the videos, with me in the loop at three
 approval gates.
 
 I do not have a formal software background. The parts of the workflow that
-took the most care are the ones below: a names and pronunciation check that
-goes beyond a spelling list, a habit of turning human redlines into written
-rules and then into linters, and hashed handoffs between specialists so a
-locked file is never silently overwritten.
+took the most care are the ones below: hashed handoffs between specialists so a
+locked file is never silently overwritten, a habit of turning human redlines
+into written rules and then into linters, and a names and pronunciation check
+that goes beyond a spelling list.
 
 The pipeline and house style are in [`pipeline/`](pipeline/). The linters are
 in [`tools/`](tools/). Worked examples are in [`examples/`](examples/).
 
-## 1. Names and pronunciation check
+## 1. Multi-agent handoffs
 
-Before full narration, Voice & Editor builds a listen-along clip of every
-script sentence that contains a proper name or a flagged word. Each of those
-sentences is recorded two ways, when a respelling is in doubt:
+Each specialist owns a stage. I am in the loop at three gates. Only my own
+words count as approval. The Chief of staff bot bundles decisions and is the
+only path to me. Every handoff names the next owner, and names the file and
+its SHA-256, so the next role is looking at the same bytes.
 
-- **A**, the house default: plain text, no respelling.
-- **B**: a lowercase respelling of the flagged word only, so A and B can be
-  compared side by side.
+```mermaid
+flowchart TD
+  idea[Brief, sources, packaging] --> g1{Gate 1: thesis and hook}
+  g1 --> draft[Outline and script draft]
+  draft --> lint[Mechanical and prose lint]
+  lint --> rev[Reviewer fact-check and narrative gate]
+  rev --> g2{Gate 2: lock the script}
+  g2 --> names[Names and pronunciation check]
+  names --> narr[Full narration, then a listen]
+  narr --> art[Art, music, and mix]
+  art --> render[One versioned render]
+  render --> qa[Preflight and video QA]
+  qa --> unlist[Unlisted upload]
+  unlist --> g3{Gate 3: watch and approve}
+  g3 --> pub[Schedule and publish]
+```
 
-Three takes are recorded for each variant, and the liveliest clean take is
-kept. A speech-to-text round-trip is logged as a rough proxy (it often
-compresses numbers or respells a name). It does not decide the take. I do,
-by ear.
+| Role | What they do |
+| --- | --- |
+| Chief of staff | Coordinates the team and is the only path to me |
+| Writer | Briefs, scripts, sources, and packaging proposals |
+| Reviewer | Independent fact-check, narration-rule table, narrative-flow gate, and video QA |
+| Art Director | Stills, maps, diagrams, and thumbnails. Re-renders only the shots that changed |
+| Voice & Editor | Names check, narration, music, mix, and the versioned render |
+| Publisher | Unlisted upload, scheduling, launch checks |
+| Signal | Scores title and thumbnail pairs before I lock one |
 
-Some words need more than a transcript. Past-tense "read" (RED) and
-present-tense "read" (REED) look identical on the page. On the Dragon Man
-script, clip c01 is past tense: "a study in the journal Nature **read** the
-genome…". An earlier video had already shown that plain "read" in a similar
-line can come out REED, so B forced "red the genome" on that sentence only.
-An acoustic check on all three takes of each variant measured the vowel:
-plain A already had the RED vowel, F1 about 450 Hz and F2 about 1.4 kHz, the
-same as B's forced "red". The present-tense REED in c12, "researchers can
-**read** the amino acid sequences…", measured F1 about 300 Hz and F2 about
-1.9 kHz. I still picked B for c01, as a sentence-scoped guard, and left c12
-plain so that later "read" stays REED.
+Gate 1 approves the thesis and hook, before a full script is written. Gate 2
+locks the script, after Reviewer has checked the claims and the spoken
+logic. Gate 3 is me watching the unlisted cut before it is scheduled. Around
+those gates, the names-check listen and a listen to the full narration also
+need an explicit go-ahead.
 
-That pick is stored as a sentence-level override, not a global
-`read` → `red` rule. The override names the exact sentence, the replace
-phrase, and the present-tense sentence it must not touch. Approved names
-from the same check (Denisovan, Harbin, Dragon Man, and the rest) went into
-the channel pronunciation ledger as plain, `no_replace` entries. A carried
-ledger item is re-heard in the new sentence; it is not treated as an
-acoustic guarantee if the wording changes.
+A locked file is never overwritten. Each revision is a new versioned file.
+Picture-only re-renders keep the audio identical. On Dragon Man, the
+names-check was recorded against a locked script whose SHA-256 starts
+`af831231…` (108 sentences, 2,128 spoken words). The picks were then applied
+to the next locked file, SHA-256 `0762697467846ad6ea4375b11d7df7fba4e3dd52c1619422c2e914f7d21c3a2a`
+(108 sentences, 2,140 words). A sentence-by-sentence match confirmed that
+c01 and c12, the two "read" sentences, were byte-identical across those
+versions, so the scoped override still pointed at the right line.
 
-On this video the names-check clip ran 7 minutes 23 seconds and held 33
-clips, against a locked script of 108 spoken sentences. After the picks were
-applied, a TTS guard passed all 108 sentences, with one sentence override
-and no failures. The voice is Altair at 0.88.
+The drop-in gate in section 2 is part of this handoff rule: any later patch, from
+any role, is re-checked in full-paragraph context, with both linters scoped
+by `--against`.
 
-A short excerpt of the listen-along list, including the c01 and c12 "read"
-pair and one ASR miss, is in
-[`examples/names-list-excerpt.md`](examples/names-list-excerpt.md). A
-sanitized excerpt of the ledger and the sentence override (structure only,
-no file paths) is in
-[`examples/pronunciation-ledger-excerpt.json`](examples/pronunciation-ledger-excerpt.json).
+The full stage list is in [`pipeline/PIPELINE.md`](pipeline/PIPELINE.md).
+The house style, including the governing principle, is in
+[`pipeline/style.md`](pipeline/style.md).
 
 ## 2. Turning taste into rules
 
@@ -121,62 +131,52 @@ exits 1, with three hard hits on the bare journal names
 (`examples/lint-before.txt`). The same command on the revised paragraphs
 exits 0, with no hard hits (`examples/lint-after.txt`).
 
-## 3. Multi-agent handoffs
+## 3. Names and pronunciation check
 
-Each specialist owns a stage. I am in the loop at three gates. Only my own
-words count as approval. The Chief of staff bot bundles decisions and is the
-only path to me. Every handoff names the next owner, and names the file and
-its SHA-256, so the next role is looking at the same bytes.
+Before full narration, Voice & Editor builds a listen-along clip of every
+script sentence that contains a proper name or a flagged word. Each of those
+sentences is recorded two ways, when a respelling is in doubt:
 
-```mermaid
-flowchart TD
-  idea[Brief, sources, packaging] --> g1{Gate 1: thesis and hook}
-  g1 --> draft[Outline and script draft]
-  draft --> lint[Mechanical and prose lint]
-  lint --> rev[Reviewer fact-check and narrative gate]
-  rev --> g2{Gate 2: lock the script}
-  g2 --> names[Names and pronunciation check]
-  names --> narr[Full narration, then a listen]
-  narr --> art[Art, music, and mix]
-  art --> render[One versioned render]
-  render --> qa[Preflight and video QA]
-  qa --> unlist[Unlisted upload]
-  unlist --> g3{Gate 3: watch and approve}
-  g3 --> pub[Schedule and publish]
-```
+- **A**, the house default: plain text, no respelling.
+- **B**: a lowercase respelling of the flagged word only, so A and B can be
+  compared side by side.
 
-| Role | What they do |
-| --- | --- |
-| Chief of staff | Coordinates the team and is the only path to me |
-| Writer | Briefs, scripts, sources, and packaging proposals |
-| Reviewer | Independent fact-check, narration-rule table, narrative-flow gate, and video QA |
-| Art Director | Stills, maps, diagrams, and thumbnails. Re-renders only the shots that changed |
-| Voice & Editor | Names check, narration, music, mix, and the versioned render |
-| Publisher | Unlisted upload, scheduling, launch checks |
-| Signal | Scores title and thumbnail pairs before I lock one |
+Three takes are recorded for each variant, and the liveliest clean take is
+kept. A speech-to-text round-trip is logged as a rough proxy (it often
+compresses numbers or respells a name). It does not decide the take. I do,
+by ear.
 
-Gate 1 approves the thesis and hook, before a full script is written. Gate 2
-locks the script, after Reviewer has checked the claims and the spoken
-logic. Gate 3 is me watching the unlisted cut before it is scheduled. Around
-those gates, the names-check listen and a listen to the full narration also
-need an explicit go-ahead.
+Some words need more than a transcript. Past-tense "read" (RED) and
+present-tense "read" (REED) look identical on the page. On the Dragon Man
+script, clip c01 is past tense: "a study in the journal Nature **read** the
+genome…". An earlier video had already shown that plain "read" in a similar
+line can come out REED, so B forced "red the genome" on that sentence only.
+An acoustic check on all three takes of each variant measured the vowel:
+plain A already had the RED vowel, F1 about 450 Hz and F2 about 1.4 kHz, the
+same as B's forced "red". The present-tense REED in c12, "researchers can
+**read** the amino acid sequences…", measured F1 about 300 Hz and F2 about
+1.9 kHz. I still picked B for c01, as a sentence-scoped guard, and left c12
+plain so that later "read" stays REED.
 
-A locked file is never overwritten. Each revision is a new versioned file.
-Picture-only re-renders keep the audio identical. On Dragon Man, the
-names-check was recorded against a locked script whose SHA-256 starts
-`af831231…` (108 sentences, 2,128 spoken words). The picks were then applied
-to the next locked file, SHA-256 `0762697467846ad6ea4375b11d7df7fba4e3dd52c1619422c2e914f7d21c3a2a`
-(108 sentences, 2,140 words). A sentence-by-sentence match confirmed that
-c01 and c12, the two "read" sentences, were byte-identical across those
-versions, so the scoped override still pointed at the right line.
+That pick is stored as a sentence-level override, not a global
+`read` → `red` rule. The override names the exact sentence, the replace
+phrase, and the present-tense sentence it must not touch. Approved names
+from the same check (Denisovan, Harbin, Dragon Man, and the rest) went into
+the channel pronunciation ledger as plain, `no_replace` entries. A carried
+ledger item is re-heard in the new sentence; it is not treated as an
+acoustic guarantee if the wording changes.
 
-The drop-in gate above is part of this handoff rule: any later patch, from
-any role, is re-checked in full-paragraph context, with both linters scoped
-by `--against`.
+On this video the names-check clip ran 7 minutes 23 seconds and held 33
+clips, against a locked script of 108 spoken sentences. After the picks were
+applied, a TTS guard passed all 108 sentences, with one sentence override
+and no failures. The voice is Altair at 0.88.
 
-The full stage list is in [`pipeline/PIPELINE.md`](pipeline/PIPELINE.md).
-The house style, including the governing principle, is in
-[`pipeline/style.md`](pipeline/style.md).
+A short excerpt of the listen-along list, including the c01 and c12 "read"
+pair and one ASR miss, is in
+[`examples/names-list-excerpt.md`](examples/names-list-excerpt.md). A
+sanitized excerpt of the ledger and the sentence override (structure only,
+no file paths) is in
+[`examples/pronunciation-ledger-excerpt.json`](examples/pronunciation-ledger-excerpt.json).
 
 ## Other practices
 
