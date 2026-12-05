@@ -1,0 +1,13 @@
+{'triples (X, Y(,) and Z)': 0}
+R6 identical lemma in adjacent sentences (topic nouns excluded): 9
+topic nouns excluded: 25
+[('protein', 3), ('study', 1), ('fragment', 1), ('screen', 1), ('found', 1), ('skull', 1), ('nuclear', 1)]
+    (1, 'protein', 'Other fossils, identified by their proteins, point to the same picture')
+    (1, 'study', 'In September 2026, a study in Nature screened more than 60,000 bone fr')
+    (1, 'fragment', 'Protein analysis identified five Denisovan remains there, three bones ')
+    (1, 'screen', 'Protein analysis identified five Denisovan remains there, three bones ')
+    (2, 'found', 'In October 2026, another Nature study found protein evidence pointing ')
+    (2, 'protein', 'In October 2026, another Nature study found protein evidence pointing ')
+    (3, 'protein', 'The Harbin skull itself has given us a modest set of protein sites and')
+    (3, 'skull', 'The Harbin skull itself has given us a modest set of protein sites and')
+    (3, 'nuclear', 'The authors of the Cell study say nuclear DNA from fossils across East')

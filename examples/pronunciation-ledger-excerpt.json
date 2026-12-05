@@ -1,0 +1,66 @@
+{
+  "_comment": "Sanitized excerpt of the Dragon Man names-lock map and the channel pronunciation ledger. Paths, approval quotes, and internal ids have been removed. Field names and values are otherwise the real structure.",
+  "video": "standalone-harbin-denisovan",
+  "version": "v0.7.4-names-lock",
+  "voice": "altair",
+  "speed": 0.88,
+  "rule": "Plain text first. Every flagged name in the names-check is approved plain (no replace). The only replace is the sentence-scoped c01 guard: 'read the genome' \u2192 'red the genome' on that exact sentence. Present-tense 'read' elsewhere stays plain (REED).",
+  "tts_guard": {
+    "version": 2,
+    "n_sentences": 108,
+    "lint_ok_sentences": 108,
+    "sentence_overrides_applied": 1,
+    "failures": []
+  },
+  "sentence_overrides": [
+    {
+      "id": "c01_read_the_genome_red",
+      "sentence": "In 2010, a study in the journal Nature read the genome of a lost branch of humanity, the Denisovans, from a finger bone in a Siberian cave.",
+      "script_ts": "[00:00]",
+      "names_check_clip": "c01",
+      "names_check_pick": "B",
+      "listen_for": "read (past tense RED, not present REED); Denisovans and Siberian stay plain",
+      "apply_replace": {
+        "read the genome": "red the genome"
+      },
+      "not_global": true,
+      "do_not_apply_to": [
+        "Because genes write the instructions for proteins, researchers can read the amino acid sequences of ancient proteins and compare them with sequences predicted from known genomes.",
+        "any other present-tense 'read'"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "R197",
+      "term": "Denisovan",
+      "also_terms": [
+        "Denisovans",
+        "Denisova"
+      ],
+      "status": "approved",
+      "input_mode": "no_replace",
+      "exact_replace_map": {},
+      "transfer_to_new_context": "not an acoustic guarantee; re-audition if the sentence changes substantially"
+    },
+    {
+      "id": "R198",
+      "term": "Harbin",
+      "also_terms": [
+        "Harbin's"
+      ],
+      "status": "approved",
+      "input_mode": "no_replace",
+      "exact_replace_map": {},
+      "transfer_to_new_context": "not an acoustic guarantee; re-audition if the sentence changes substantially"
+    },
+    {
+      "id": "R199",
+      "term": "Dragon Man",
+      "status": "approved",
+      "input_mode": "no_replace",
+      "exact_replace_map": {},
+      "transfer_to_new_context": "not an acoustic guarantee; re-audition if the sentence changes substantially"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+## [HARD] colons: 0
+## [HARD] em/en dashes: 0
+## [HARD] episode numbers (narration): 0
+## [HARD] episode numbers (cues): 0
+## [HARD] banned phrases (A1 adds: "here the scholars split", "now the twist"): 0
+## [HARD] A2 template openers: "Start with / Begin with / Let's start" (not "look first at"): 0
+## [WARN] A2 "look first at" with no map/diagram cue in the same block (allowed only for an on-screen graphic): 0
+## [HARD] C9 bare "Even so," (name the concession or cut): 0
+## [HARD] E1 journal homophone: bare "in Nature" / "in Cell" / "in Science" (use "in the journal Nature" or "a Nature study"): 3
+    (9, 'In the first, published in Nature, researchers identified a heavy jaw from a cave high on ')
+    (12, 'A 2025 study in Science showed that a jaw dredged from the seafloor off Taiwan belonged to')
+    (12, 'In September 2026, a study in Nature screened more than 60,000 bone fragments from a cave ')
+## [HARD] D audience guesses ("for many viewers", "our viewers", "many of you"): 0
+## [WARN] D "most people" (may be a literal fact; check it is not an audience guess): 0
+## [HARD] A3 coy teases ("will matter later", "we'll reach it last", "hold on to those"): 0
+## [WARN] A3 forward pointers: 0 found (allowed: at most 1 per script, plain, with its concrete reason; flagged only above 1): 0
+## [INFO] R5 calls-it frames (at most 1 attribution frame per script; tier-B naming does not count): 0
+## [INFO] "So" openers: 0
+## [INFO] "And" openers: 0
+## [WARN] "And so" sentence turn (a mid-sentence "and so" or "and so far" is fine): 0
+## [WARN] Short-line candidates: <=7 words at a block edge (or <=4 words anywhere), no number or name (empty pivot or cryptic shorthand?): 0
+## [WARN] Pivot candidates: 8-12 words at a block edge, starts with This/That/Here/Now/Which/It/These/Those, no number or name: 0
+## [WARN] C8 long sentences: 35+ spoken words (read aloud once, look for nested clauses): 0
+## [WARN] Q6 soft cap 1-2 per script: "key" x0, "real" x0 (is the bare noun cleaner?): 0
+## [WARN] Q10 redundant double-hedge ("might possibly"); evidence-based hedges stay: 0
+## [WARN] E1 other bare "Nature"/"Cell" as a subject (e.g. "Nature reported"): 0
+## [WARN] R8 watch (literal use is fine; flag only literary-arc or agency for bones/DNA): survive, last, whisper, ghost: 0
+## [HARD] B4 agency for evidence ("would not come", "looks back at us", "has/have spoken" of bones or DNA, "had no DNA to give"): 0
+## [WARN] C3 floating-referent candidates ("those/these + noun" with the noun not spoken in the last two sentences; advisory, the paragraph read decides): 1
+    (18, 'these wider relationships', 'The authors of the Cell study say nuclear DNA from fossils across East')
+SUMMARY hard=3 warn=1 (warn items are read-aloud flags, never failures)
