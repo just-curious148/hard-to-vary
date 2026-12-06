@@ -1,0 +1,26 @@
+name: Narration linters
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clean sample must pass --strict
+        run: python3 tools/mech_check.py examples/journal-names-after.md --strict
+      - name: Dirty sample must fail --strict
+        run: |
+          if python3 tools/mech_check.py examples/journal-names-before.md --strict; then
+            echo "expected [HARD] hits on the before sample; linter returned 0" >&2
+            exit 1
+          fi
+      - name: Prose check (advisory, exit 0)
+        run: python3 tools/prose_check.py examples/journal-names-after.md
