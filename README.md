@@ -1,29 +1,24 @@
 # Hard to Vary
 
-A multi-agent YouTube studio built on Grok Bot.
-
 [Hard to Vary](https://www.youtube.com/@HardToVaryExplained) is a faceless
 explainer channel about the best explanations we have, named after David
-Deutsch's idea that a good explanation is hard to vary. I pick the questions
-and lock every script. A team of Grok Bot agents writes, fact-checks,
-illustrates, narrates, and publishes the videos, with me in the loop at three
-approval gates.
+Deutsch's idea that a good explanation is hard to vary.
 
-The parts of the workflow that
-took the most care are the ones below: hashed handoffs between specialists so a
-locked file is never silently overwritten, a habit of turning human redlines
-into written rules and then into linters, and a names and pronunciation check
-that goes beyond a spelling list.
+I designed and shipped the production studio that makes the videos: hashed
+handoffs so a locked file is never silently overwritten, linters that turn
+script redlines into enforceable rules, and a names and pronunciation check
+that goes beyond a spelling list. I pick the questions and lock every script.
+A team of Grok Bot agents writes, fact-checks, illustrates, narrates, and
+publishes, with me in the loop at three approval gates.
+
+[![Why This Channel Is Called Hard to Vary](https://img.youtube.com/vi/3zavz2QOLxI/maxresdefault.jpg)](https://www.youtube.com/watch?v=3zavz2QOLxI)
+
+Watch the channel: [youtube.com/@HardToVaryExplained](https://www.youtube.com/@HardToVaryExplained).
 
 The pipeline and house style are in [`pipeline/`](pipeline/). The linters are
 in [`tools/`](tools/). Worked examples are in [`examples/`](examples/).
 
-## 1. Multi-agent handoffs
-
-Each specialist owns a stage. I am in the loop at three gates. Only my own
-words count as approval. The Chief of staff bot bundles decisions and is the
-only path to me. Every handoff names the next owner, and names the file and
-its SHA-256, so the next role is looking at the same bytes.
+## How it works
 
 ```mermaid
 flowchart TD
@@ -41,6 +36,20 @@ flowchart TD
   unlist --> g3{Gate 3: watch and approve}
   g3 --> pub[Schedule and publish]
 ```
+
+- Narration linter, hard and warn rules: [`tools/mech_check.py`](tools/mech_check.py)
+- Advisory prose fingerprints: [`tools/prose_check.py`](tools/prose_check.py)
+- SHA-locked stage checklist, roles, and gates: [`pipeline/PIPELINE.md`](pipeline/PIPELINE.md)
+- House style, including the governing principle: [`pipeline/style.md`](pipeline/style.md)
+- Names-check listen-along excerpt, including the speech-to-text round-trip: [`examples/names-list-excerpt.md`](examples/names-list-excerpt.md)
+- Pronunciation ledger and sentence-level override (structure only): [`examples/pronunciation-ledger-excerpt.json`](examples/pronunciation-ledger-excerpt.json)
+
+## 1. Multi-agent handoffs
+
+Each specialist owns a stage. I am in the loop at three gates. Only my own
+words count as approval. The Chief of staff bot bundles decisions and is the
+only path to me. Every handoff names the next owner, and names the file and
+its SHA-256, so the next role is looking at the same bytes.
 
 | Role | What they do |
 | --- | --- |
