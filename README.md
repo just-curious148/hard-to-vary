@@ -1,5 +1,7 @@
 # Hard to Vary
 
+[![Narration linters](https://github.com/just-curious148/hard-to-vary/actions/workflows/lint.yml/badge.svg)](https://github.com/just-curious148/hard-to-vary/actions/workflows/lint.yml)
+
 [Hard to Vary](https://www.youtube.com/@HardToVaryExplained) is a faceless
 explainer channel about the best explanations we have, named after David
 Deutsch's idea that a good explanation is hard to vary.
