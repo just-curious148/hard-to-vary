@@ -9,7 +9,7 @@ and lock every script. A team of Grok Bot agents writes, fact-checks,
 illustrates, narrates, and publishes the videos, with me in the loop at three
 approval gates.
 
-I do not have a formal software background. The parts of the workflow that
+The parts of the workflow that
 took the most care are the ones below: hashed handoffs between specialists so a
 locked file is never silently overwritten, a habit of turning human redlines
 into written rules and then into linters, and a names and pronunciation check
